@@ -1,0 +1,57 @@
+{# @var field \digitalastronaut\craftmultidatepicker\fields\MultiDatePicker #}
+
+{% import '_includes/forms' as forms %}
+
+{{ forms.buttonGroupField({
+    label: 'Ranges'|t('multi-date-picker'),
+    instructions: 'Whether editors can add single dates, date ranges, or only ranges.'|t('multi-date-picker'),
+    id: 'ranges',
+    name: 'ranges',
+    value: field.ranges,
+    options: [
+        {label: 'Single dates only'|t('multi-date-picker'), value: 'disallow'},
+        {label: 'Single dates and ranges'|t('multi-date-picker'), value: 'allow'},
+        {label: 'Ranges only'|t('multi-date-picker'), value: 'require'},
+    ],
+    errors: field.getErrors('ranges'),
+    data: {'error-key': 'ranges'},
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Include time'|t('multi-date-picker'),
+    instructions: 'Capture a time in addition to the date for each entry.'|t('multi-date-picker'),
+    id: 'includeTime',
+    name: 'includeTime',
+    on: field.includeTime,
+}) }}
+
+{{ forms.dateField({
+    label: 'Minimum date'|t('multi-date-picker'),
+    instructions: 'Dates before this won’t be selectable.'|t('multi-date-picker'),
+    id: 'minDate',
+    name: 'minDate',
+    value: field.minDate,
+    errors: field.getErrors('minDate'),
+    data: {'error-key': 'minDate'},
+}) }}
+
+{{ forms.dateField({
+    label: 'Maximum date'|t('multi-date-picker'),
+    instructions: 'Dates after this won’t be selectable.'|t('multi-date-picker'),
+    id: 'maxDate',
+    name: 'maxDate',
+    value: field.maxDate,
+    errors: field.getErrors('maxDate'),
+    data: {'error-key': 'maxDate'},
+}) }}
+
+{{ forms.textField({
+    label: 'Max entries'|t('multi-date-picker'),
+    instructions: 'The maximum number of dates/ranges that can be added. Leave blank for no limit.'|t('multi-date-picker'),
+    id: 'maxEntries',
+    name: 'maxEntries',
+    size: 3,
+    value: field.maxEntries,
+    errors: field.getErrors('maxEntries'),
+    data: {'error-key': 'maxEntries'},
+}) }}

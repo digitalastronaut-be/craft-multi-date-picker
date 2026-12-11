@@ -1,0 +1,37 @@
+{# @var id string #}
+{# @var name string #}
+{# @var value \digitalastronaut\craftmultidatepicker\models\MultiDateValue #}
+{# @var field \digitalastronaut\craftmultidatepicker\fields\MultiDatePicker #}
+
+<div id="{{ id }}" class="md-field">
+    <ul class="elements chips chips-small md-chips">
+        {%- for entry in value -%}
+            <li>
+                <div class="chip small removable md-chip" data-index="{{ loop.index0 }}">
+                    <div class="chip-content">
+                        <div class="chip-label">
+                            <div>{{ entry.label() }}</div>
+                        </div>
+                        <div class="chip-actions">
+                            <button type="button" class="btn chromeless md-chip-remove" data-icon="remove" aria-label="{{ 'Remove'|t('multi-date-picker') }}"></button>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        {%- endfor -%}
+    </ul>
+    <button type="button" class="btn add icon dashed wrap md-add-btn">{{ 'Add date'|t('multi-date-picker') }}</button>
+    <input type="hidden" class="md-value-input" name="{{ name }}" value="{{ value.jsonSerialize()|json_encode }}">
+</div>
+
+{% set jsSettings = {
+    ranges: field.ranges,
+    includeTime: field.includeTime,
+    minDate: field.minDate ? field.minDate.format('Y-m-d') : null,
+    maxDate: field.maxDate ? field.maxDate.format('Y-m-d') : null,
+    maxEntries: field.maxEntries,
+} %}
+
+{% js %}
+    new Craft.MultiDatePicker.Input('#{{ id|namespaceInputId }}', {{ jsSettings|json_encode|raw }});
+{% endjs %}

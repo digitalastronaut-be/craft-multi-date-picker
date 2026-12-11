@@ -1,0 +1,77 @@
+.md-field .md-chips:empty {
+	margin-block-end: 0;
+}
+
+.md-field .md-chips:not(:empty) {
+	margin-block-end: 7px;
+}
+
+.md-field .hidden {
+	display: none;
+}
+
+/* Craft underlines .btn.chromeless on hover/active for text-style chromeless
+   buttons (e.g. "Edit"/"Cancel"); our remove button is icon-only, so that
+   same rule just draws a stray underline under the glyph. */
+.md-chip-remove:hover,
+.md-chip-remove:active {
+	/* Craft's .btn.chromeless:hover rule is more specific (two classes) than
+       a single-class override here, so this has to win on priority, not
+       specificity. */
+	text-decoration: none !important;
+}
+
+/* Craft's own CSS only lays out/colors *selectable* datepicker days
+   (`.ui-datepicker-calendar td a`); a day outside minDate/maxDate renders as
+   a plain `<span class="ui-state-default">` instead of an `<a>` (jQuery UI's
+   own "unselectable" fallback), which that rule never matches — leaving it
+   inline, left-aligned, and undimmed. Not scoped to .md-field since the
+   calendar is a single shared #ui-datepicker-div appended to <body>. */
+.ui-datepicker-calendar td span.ui-state-default {
+	display: block;
+	line-height: 26px;
+	text-align: center;
+	width: 1.625rem;
+	opacity: 0.25;
+}
+
+.md-date-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--m);
+	max-width: 350px;
+}
+
+.md-date-fields .field input {
+	min-width: 150px;
+}
+
+.md-date-fields .field {
+	flex: 1 1 auto;
+	min-width: 150px;
+	margin-block: 0;
+}
+
+.md-date-fields--with-time {
+	flex-direction: column;
+	max-width: none;
+}
+
+.md-date-fields--with-time .field {
+	flex-basis: 100%;
+	min-width: 0;
+}
+
+.md-date-fields--with-time .field input {
+	min-width: 0;
+}
+
+/* Craft's own `.field>.heading{margin-block:-5px 5px}` pulls the label up by
+   5px — harmless in the normal column-of-fields layout, where 24px of
+   margin between fields easily absorbs it, but here the two date/time
+   fields are stacked with only `gap` (8px) between them, so that -5px eats
+   most of the gap and the End date label visually creeps up into the Date
+   field above it. */
+.md-date-fields--with-time .field > .heading {
+	margin-block-start: 0;
+}
